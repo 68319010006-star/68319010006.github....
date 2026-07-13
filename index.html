@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#4facfe,#00f2fe,#43e97b,#38f9d7);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:380px;
+    padding:35px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    color:white;
+}
+
+.card h1{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff9800;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff5722;
+    transform:scale(1.05);
+}
+
+#message{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:yellow;
+    min-height:35px;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:14px;
+    opacity:.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <h1>🌟 Welcome 🌟</h1>
+    <p>กรุณากรอกชื่อของคุณ</p>
+
+    <input type="text" id="username" placeholder="พิมพ์ชื่อของคุณ">
+
+    <button onclick="welcomeUser()">เข้าสู่เว็บไซต์</button>
+
+    <div id="message"></div>
+
+    <div class="footer">
+        💻 เว็บไซต์ตัวอย่างสำหรับการเรียน HTML CSS JavaScript
+    </div>
+
+</div>
+
+<script>
+    
+function welcomeUser(){
+
+    let name=document.getElementById("username").value.trim();
+
+    if(name==""){
+        alert("กรุณากรอกชื่อก่อน");
+        return;
+    }
+
+    document.getElementById("message").innerHTML=
+    "🎉 ยินดีต้อนรับ คุณ "+name+" 🎉";
+
+}
+
+</script>
+
+</body>
+</html>
